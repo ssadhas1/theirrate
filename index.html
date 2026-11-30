@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheirRate — Expose Government Corruption Across India</title>
+  <meta name="description" content="Anonymous platform to report bribery and corruption in Indian government offices.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==================== NAV ==================== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-wordmark">
+          <span class="logo-they">THEIR</span><span class="logo-sep">·</span><span class="logo-rate">RATE</span>
+        </div>
+        <div class="logo-sub">India Corruption Registry</div>
+      </div>
+      <a href="#report-form-section" class="nav-link">Report a Bribe</a>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content container">
+      <div class="hero-badge">All India &nbsp;·&nbsp; Anonymous &nbsp;·&nbsp; Free</div>
+      <h1 class="hero-title">
+        They Take.<br>
+        You Pay.<br>
+        <span class="accent">We Expose.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Every bribe paid is a crime enabled by silence. Document it. Report it.
+        Add your voice to the public record of corruption across India.
+      </p>
+      <div class="hero-actions">
+        <a href="#report-form-section" class="btn-primary">File a Report</a>
+        <a href="#stats-section" class="btn-ghost">View Statistics</a>
+      </div>
+    </div>
+    <div class="hero-deco"></div>
+  </section>
+
+  <!-- ==================== STATS ==================== -->
+  <section class="stats-section" id="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" data-count="3142" data-stat="count">0</div>
+          <div class="stat-label">Reports Filed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="37" data-stat="districts">0</div>
+          <div class="stat-label">Districts Covered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="219">0</div>
+          <div class="stat-label">Officials Named</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="58400000" data-format="amount" data-stat="amount">₹0</div>
+          <div class="stat-label">Total Bribes Reported</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DISCLAIMER ==================== -->
+  <div class="disclaimer-bar" id="disclaimer-bar">
+    <div class="container">
+      <div class="disclaimer-inner">
+        <span class="disclaimer-icon">⚠</span>
+        <p>
+          <strong>Disclaimer:</strong> All details on this platform are crowd-sourced from public submissions.
+          No guarantee is given, implicitly or explicitly, as to the accuracy, completeness, or authenticity
+          of any information reported here. Always verify facts independently before acting on any information.
+        </p>
+        <button class="disclaimer-close" onclick="document.getElementById('disclaimer-bar').style.display='none'" aria-label="Dismiss">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REPORT FORM ==================== -->
+  <section class="report-section" id="report-form-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Anonymous Reporting</div>
+        <h2 class="section-title">File a Corruption Report</h2>
+        <p class="section-desc">All submissions are anonymous by default. Your identity is never stored.</p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="steps-wrap" id="steps-wrap">
+        <div class="step-item active" id="step-ind-1">
+          <div class="step-num">1</div>
+          <span>Location</span>
+        </div>
+        <div class="step-item" id="step-ind-2">
+          <div class="step-num">2</div>
+          <span>Incident</span>
+        </div>
+        <div class="step-item" id="step-ind-3">
+          <div class="step-num">3</div>
+          <span>Evidence</span>
+        </div>
+        <div class="step-item" id="step-ind-4">
+          <div class="step-num">4</div>
+          <span>Feedback</span>
+        </div>
+      </div>
+
+      <!-- Form Wrapper -->
+      <div id="form-wrapper">
+        <div class="form-card">
+          <form id="report-form" onsubmit="return false;">
+
+            <!-- ===== STEP 1: LOCATION ===== -->
+            <div class="form-step active" id="form-step-1">
+              <div class="step-header">
+                <div class="step-label-line">
+                  <span class="step-num-large">Step 1 of 4</span>
+                </div>
+                <h3>Where did this happen?</h3>
+                <p>Select the state, district, and department where the bribe was demanded.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="state-select">State / Union Territory <span class="req">*</span></label>
+                  <select class="form-select" id="state-select">
+                    <option value="">— Select State / UT —</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="district-select">District <span class="req">*</span></label>
+                  <select class="form-select" id="district-select" disabled>
+                    <option value="">— Select District —</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="taluk-input">Taluk / Tehsil / Block / Mandal <span class="opt">(optional)</span></label>
+                  <input type="text" class="form-input" id="taluk-input"
+                    placeholder="e.g. Ambattur, Lalbagh, Medchal…">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="dept-select">Department <span class="req">*</span></label>
+                  <select class="form-select" id="dept-select">
+                    <option value="">— Select Department —</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-nav">
+                <div></div>
+                <button type="button" class="btn-next right" onclick="goToStep(2)">
+                  Continue to Incident Details →
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== STEP 2: INCIDENT DETAILS ===== -->
+            <div class="form-step" id="form-step-2">
+              <div class="step-header">
+                <div class="step-label-line">
+                  <span class="step-num-large">Step 2 of 4</span>
+                </div>
+                <h3>What happened?</h3>
+                <p>Provide details about the bribe. The amount and task matter most.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="official-desig-select">
+                    Designation / Post <span class="opt">(optional)</span>
+                  </label>
+                  <select class="form-select" id="official-desig-select">
+                    <option value="">— Select Designation —</option>
+                  </select>
+                </div>
+                <div class="form-group full" id="desig-other-group" style="display:none;">
+                  <label class="form-label" for="official-desig-other">Specify Designation</label>
+                  <input type="text" class="form-input" id="official-desig-other"
+                    placeholder="Enter the exact designation or post">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="incident-date-display">Date of Incident <span class="req">*</span></label>
+                  <div class="date-wrap">
+                    <input type="text" class="form-input" id="incident-date-display"
+                      placeholder="DD / MM / YYYY" maxlength="10" autocomplete="off">
+                    <label class="date-icon-btn" for="incident-date-native" title="Open calendar">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/>
+                        <path d="M5 1v3M11 1v3M1.5 7h13"/>
+                      </svg>
+                    </label>
+                    <input type="date" id="incident-date-native"
+                      style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:0;right:0;">
+                  </div>
+                  <input type="hidden" id="incident-date">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="task-type">Purpose / Task <span class="req">*</span></label>
+                  <select class="form-select" id="task-type" disabled>
+                    <option value="">— Select department in Step 1 first —</option>
+                  </select>
+                </div>
+                <div class="form-group full" id="task-other-group" style="display:none;">
+                  <label class="form-label" for="task-other">Specify the Task</label>
+                  <input type="text" class="form-input" id="task-other"
+                    placeholder="Describe what the bribe was for">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="bribe-amount">Bribe Amount (₹) <span class="req">*</span></label>
+                  <div class="amount-wrap">
+                    <span class="amount-prefix">₹</span>
+                    <input type="number" class="form-input" id="bribe-amount"
+                      placeholder="0" min="1" step="1">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="payment-mode">Payment Mode <span class="req">*</span></label>
+                  <select class="form-select" id="payment-mode">
+                    <option value="">— How was it paid? —</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-nav">
+                <button type="button" class="btn-back" onclick="goToStep(1)">← Back</button>
+                <button type="button" class="btn-next" onclick="goToStep(3)">
+                  Continue to Evidence →
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== STEP 3: EVIDENCE & EXPERIENCE ===== -->
+            <div class="form-step" id="form-step-3">
+              <div class="step-header">
+                <div class="step-label-line">
+                  <span class="step-num-large">Step 3 of 4</span>
+                </div>
+                <h3>Evidence &amp; Your Experience</h3>
+                <p>Tell us how the bribe was transacted and how you were treated.</p>
+              </div>
+
+              <!-- Poster Caution -->
+              <div class="poster-caution">
+                <div class="poster-caution-title">
+                  <span class="poster-caution-icon">⚠</span>
+                  Before you submit — read this
+                </div>
+                <ul class="poster-caution-list">
+                  <li><strong>Report only what actually happened.</strong> Stick to facts you personally witnessed or experienced. Do not exaggerate, speculate, or add details you are unsure about. A false report can destroy an innocent person's career and life.</li>
+                  <li><strong>Do not name or target innocent people.</strong> Report the official who demanded the bribe — not colleagues, family members, or bystanders who had no role in it.</li>
+                  <li><strong>Redact your own identity from any files you upload.</strong> Before uploading screenshots, photos, or documents, blur or black-out your name, phone number, Aadhaar, address, account numbers, or any other detail that could identify you. Once submitted, you cannot take it back.</li>
+                </ul>
+              </div>
+
+              <div class="divider"></div>
+
+              <!-- Transaction Description -->
+              <div class="sub-section">
+                <div class="sub-label">How was the bribe transacted? <span style="color:var(--text-3);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></div>
+                <textarea class="form-textarea" id="transaction-details" rows="4"
+                  placeholder="Describe how the demand was made and how the money changed hands. E.g., 'The clerk said to put cash in a brown envelope and leave it on the desk before he would process the file.' Be specific — this helps create a pattern of evidence."></textarea>
+              </div>
+
+              <div class="divider"></div>
+
+              <!-- Experience Rating -->
+              <div class="sub-section">
+                <div class="sub-label">How were you treated? <span style="color:var(--text-3);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></div>
+                <div class="exp-grid" id="exp-grid"></div>
+              </div>
+
+              <div class="divider"></div>
+
+              <!-- File Upload -->
+              <div class="sub-section">
+                <div class="sub-label">Upload Evidence <span style="color:var(--text-3);font-weight:400;text-transform:none;letter-spacing:0">(optional — max 8 files, 10MB each)</span></div>
+                <div class="upload-zone" id="upload-zone">
+                  <div class="upload-icon-wrap">📎</div>
+                  <div class="upload-primary">Drag &amp; drop files here, or click to browse</div>
+                  <div class="upload-secondary">Screenshots, photos, chat logs, receipts, videos</div>
+                  <div class="upload-hint">Supported: JPG, PNG, PDF, MP4, DOC</div>
+                  <input type="file" id="file-input" multiple
+                    accept="image/*,.pdf,.doc,.docx,.mp4,.mov" style="display:none">
+                </div>
+                <div class="preview-grid" id="preview-grid"></div>
+                <div class="upload-warning">
+                  ⚠️ Remove personal identifiers (your name, Aadhaar, phone number) from files before uploading
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <!-- Additional Comments -->
+              <div class="sub-section">
+                <div class="sub-label">Additional Comments <span style="color:var(--text-3);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></div>
+                <textarea class="form-textarea" id="additional-comments" rows="3"
+                  placeholder="Anything else you'd like the public to know..."></textarea>
+              </div>
+
+              <!-- Anonymity assurance -->
+              <div class="anon-assurance">
+                <span class="anon-assurance-icon">🔒</span>
+                <span>All reports are submitted anonymously. No personal data, IP address, or identifying information is ever collected or stored.</span>
+              </div>
+
+              <div class="form-nav">
+                <button type="button" class="btn-back" onclick="goToStep(2)">← Back</button>
+                <button type="button" class="btn-next" onclick="goToStep(4)">Continue →</button>
+              </div>
+            </div>
+
+            <!-- ===== STEP 4: FEEDBACK ===== -->
+            <div class="form-step" id="form-step-4">
+              <div class="step-header">
+                <div class="step-label-line">
+                  <span class="step-num-large">Step 4 of 4</span>
+                </div>
+                <h3>One Last Question</h3>
+                <p>If TheirRate didn't exist, what would you have done instead? Pick up to 3.</p>
+              </div>
+
+              <div class="feedback-options" id="feedback-options">
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="stay_silent">
+                  <div class="fb-card">
+                    <span class="fb-icon">🤐</span>
+                    <span class="fb-label">Stayed silent and accepted it</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="cried_out">
+                  <div class="fb-card">
+                    <span class="fb-icon">😭</span>
+                    <span class="fb-label">Cried out at the concerned office</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="harmed_official">
+                  <div class="fb-card">
+                    <span class="fb-icon">⚡</span>
+                    <span class="fb-label">Harmed the official</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="complained_superior">
+                  <div class="fb-card">
+                    <span class="fb-icon">📋</span>
+                    <span class="fb-label">Complained to the official's superior</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="dvac_lokayukta">
+                  <div class="fb-card">
+                    <span class="fb-icon">⚖️</span>
+                    <span class="fb-label">Reported to DVAC / Lokayukta</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="suicide">
+                  <div class="fb-card">
+                    <span class="fb-icon">🕯️</span>
+                    <span class="fb-label">Committed suicide</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="social_media">
+                  <div class="fb-card">
+                    <span class="fb-icon">📱</span>
+                    <span class="fb-label">Posted about it on social media</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="journalist">
+                  <div class="fb-card">
+                    <span class="fb-icon">📰</span>
+                    <span class="fb-label">Contacted a journalist or news outlet</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="word_of_mouth">
+                  <div class="fb-card">
+                    <span class="fb-icon">🗣️</span>
+                    <span class="fb-label">Told friends and family (word of mouth)</span>
+                  </div>
+                </label>
+                <label class="fb-option">
+                  <input type="checkbox" class="fb-check" value="lawyer">
+                  <div class="fb-card">
+                    <span class="fb-icon">🏛️</span>
+                    <span class="fb-label">Consulted a lawyer</span>
+                  </div>
+                </label>
+              </div>
+              <p class="fb-hint" id="fb-hint"></p>
+
+              <div class="form-nav">
+                <button type="button" class="btn-back" onclick="goToStep(3)">← Back</button>
+                <button type="button" class="btn-submit" onclick="submitReport()">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1a5 5 0 0 0-5 5v1H2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-1V6a5 5 0 0 0-5-5zm3 6H5V6a3 3 0 0 1 6 0v1zM8 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                  </svg>
+                  Submit Report
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div><!-- /form-card -->
+      </div><!-- /form-wrapper -->
+
+      <!-- Success State -->
+      <div class="success-screen" id="success-screen">
+        <div class="success-icon-wrap">✓</div>
+        <h2 class="success-title">Report Submitted</h2>
+        <p class="success-desc">
+          Your report has been recorded anonymously. Every documented case adds to the public record of corruption in Tamil Nadu.
+        </p>
+        <div class="report-id-box">Report ID: <span id="report-id-display"></span></div>
+        <br>
+        <button class="btn-primary" onclick="resetForm()">File Another Report</button>
+      </div>
+
+    </div><!-- /container -->
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo-wordmark" style="font-family:var(--font-heading);font-size:20px;margin-bottom:12px">
+            <span class="logo-they">THEIR</span><span class="logo-sep">·</span><span class="logo-rate">RATE</span>
+          </div>
+          <p>An anonymous platform for documenting government corruption and bribery in Tamil Nadu. Free for citizens. Always.</p>
+        </div>
+        <div class="footer-disclaimer">
+          <p>
+            <strong style="color:var(--text-2)">Disclaimer:</strong> This platform is for public awareness and documentation purposes only.
+            It is not affiliated with any government body, political party, or organisation.
+            Reports are filed anonymously and do not constitute legal complaints.
+            For official anti-corruption complaints, contact the Tamil Nadu Vigilance and Anti-Corruption
+            (DVAC) or file a complaint with the Lokayukta.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 TheirRate. Tamil Nadu Corruption Registry.</p>
+        <p>Anonymous &nbsp;·&nbsp; Secure &nbsp;·&nbsp; For the People</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
