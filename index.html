@@ -144,9 +144,13 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="taluk-input">Taluk / Tehsil / Block / Mandal <span class="opt">(optional)</span></label>
-                  <input type="text" class="form-input" id="taluk-input"
-                    placeholder="e.g. Ambattur, Lalbagh, Medchal…">
+                  <label class="form-label" for="taluk-select">Taluk / Tehsil / Block / Mandal <span class="opt">(optional)</span></label>
+                  <select class="form-select" id="taluk-select" disabled>
+                    <option value="">— Select District first —</option>
+                  </select>
+                  <input type="text" class="form-input" id="taluk-other"
+                    placeholder="Enter taluk / tehsil / block name"
+                    style="display:none; margin-top:0.5rem;">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="dept-select">Department <span class="req">*</span></label>
@@ -216,18 +220,30 @@
                     placeholder="Describe what the bribe was for">
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="bribe-amount">Bribe Amount (₹) <span class="req">*</span></label>
+                  <label class="form-label" for="payment-category">Mode of Payment <span class="req">*</span></label>
+                  <select class="form-select" id="payment-category">
+                    <option value="">— Select Mode —</option>
+                    <option value="Money / Cash">Money / Cash</option>
+                    <option value="Favor">Favor</option>
+                    <option value="Gift">Gift</option>
+                  </select>
+                </div>
+                <div class="form-group" id="payment-submode-group" style="display:none">
+                  <label class="form-label" for="payment-submode">Specify <span class="req">*</span></label>
+                  <select class="form-select" id="payment-submode" disabled>
+                    <option value="">— Select Type —</option>
+                  </select>
+                </div>
+                <div class="form-group" id="payment-amount-group" style="display:none">
+                  <label class="form-label" for="payment-amount">
+                    <span id="payment-amount-label-text">Amount</span> (₹)
+                    <span class="req" id="payment-amount-req">*</span><span class="opt" id="payment-amount-opt" style="display:none">(optional)</span>
+                  </label>
                   <div class="amount-wrap">
                     <span class="amount-prefix">₹</span>
-                    <input type="number" class="form-input" id="bribe-amount"
-                      placeholder="0" min="1" step="1">
+                    <input type="number" class="form-input" id="payment-amount"
+                      placeholder="0" min="0" step="1">
                   </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="payment-mode">Payment Mode <span class="req">*</span></label>
-                  <select class="form-select" id="payment-mode">
-                    <option value="">— How was it paid? —</option>
-                  </select>
                 </div>
               </div>
 

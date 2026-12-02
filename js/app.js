@@ -11,7 +11,8 @@ let uploadedFiles = [];
 document.addEventListener('DOMContentLoaded', () => {
   populateStates();
   populateDepartments();
-  populatePaymentModes();
+  populatePaymentCategories();
+  document.getElementById('payment-category').addEventListener('change', onPaymentCategoryChange);
   renderExperienceOptions();
   initFileUpload();
   initDateInput();
@@ -20,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('state-select').addEventListener('change', onStateChange);
   document.getElementById('district-select').addEventListener('change', onDistrictChange);
+  document.getElementById('taluk-select').addEventListener('change', onTalukSelectChange);
   document.getElementById('dept-select').addEventListener('change', onDeptChange);
   document.getElementById('official-desig-select').addEventListener('change', onDesigChange);
   document.getElementById('task-type').addEventListener('change', onTaskTypeChange);
@@ -52,18 +54,59 @@ function onStateChange() {
   const state = document.getElementById('state-select').value;
   const distSel = document.getElementById('district-select');
   distSel.innerHTML = '<option value="">— Select District —</option>';
-  if (!state) { distSel.disabled = true; return; }
-  distSel.disabled = false;
-  (INDIA_DISTRICTS[state] || []).forEach(d => {
-    const o = document.createElement('option');
-    o.value = d; o.textContent = d;
-    distSel.appendChild(o);
-  });
-  document.getElementById('taluk-input').value = '';
+  distSel.disabled = !state;
+  if (state) {
+    (INDIA_DISTRICTS[state] || []).forEach(d => {
+      const o = document.createElement('option');
+      o.value = d; o.textContent = d;
+      distSel.appendChild(o);
+    });
+  }
+  resetTalukField();
 }
 
 function onDistrictChange() {
-  document.getElementById('taluk-input').value = '';
+  const state    = document.getElementById('state-select').value;
+  const district = document.getElementById('district-select').value;
+  const talukSel = document.getElementById('taluk-select');
+  resetTalukField();
+  if (!district) return;
+
+  const taluks = (INDIA_TALUKS[state] || {})[district] || [];
+  taluks.forEach(t => {
+    const o = document.createElement('option');
+    o.value = t; o.textContent = t;
+    talukSel.appendChild(o);
+  });
+  const other = document.createElement('option');
+  other.value = '__other__'; other.textContent = 'Other (specify)';
+  talukSel.appendChild(other);
+  talukSel.disabled = false;
+}
+
+function onTalukSelectChange() {
+  const otherInput = document.getElementById('taluk-other');
+  if (this.value === '__other__') {
+    otherInput.style.display = '';
+    otherInput.focus();
+  } else {
+    otherInput.style.display = 'none';
+    otherInput.value = '';
+  }
+}
+
+function resetTalukField() {
+  const talukSel  = document.getElementById('taluk-select');
+  const otherInput = document.getElementById('taluk-other');
+  talukSel.innerHTML = '<option value="">— Select District first —</option>';
+  talukSel.disabled = true;
+  otherInput.style.display = 'none';
+  otherInput.value = '';
+}
+
+function getTaluk() {
+  const sel = document.getElementById('taluk-select').value;
+  return sel === '__other__' ? getVal('taluk-other') : sel;
 }
 
 function populateDepartments() {
@@ -76,14 +119,44 @@ function populateDepartments() {
   });
 }
 
-function populatePaymentModes() {
-  const sel = document.getElementById('payment-mode');
-  PAYMENT_MODES.forEach(m => {
+function populatePaymentCategories() {
+  // categories are static in HTML; nothing to populate dynamically
+}
+
+function onPaymentCategoryChange() {
+  const category  = this.value;
+  const subGroup  = document.getElementById('payment-submode-group');
+  const subSel    = document.getElementById('payment-submode');
+  const amtGroup  = document.getElementById('payment-amount-group');
+  const amtInput  = document.getElementById('payment-amount');
+  const labelText = document.getElementById('payment-amount-label-text');
+  const reqSpan   = document.getElementById('payment-amount-req');
+  const optSpan   = document.getElementById('payment-amount-opt');
+
+  subSel.innerHTML = '<option value="">— Select Type —</option>';
+  amtInput.value   = '';
+
+  if (!category) {
+    subGroup.style.display = 'none';
+    subSel.disabled        = true;
+    amtGroup.style.display = 'none';
+    return;
+  }
+
+  (PAYMENT_SUBCHOICES[category] || []).forEach(s => {
     const o = document.createElement('option');
-    o.value = m;
-    o.textContent = m;
-    sel.appendChild(o);
+    o.value = s; o.textContent = s;
+    subSel.appendChild(o);
   });
+  subSel.disabled        = false;
+  subGroup.style.display = '';
+  amtGroup.style.display = '';
+
+  const isCash = (category === 'Money / Cash');
+  labelText.textContent   = isCash ? 'Amount' : 'Approximate Value';
+  reqSpan.style.display   = isCash ? '' : 'none';
+  optSpan.style.display   = isCash ? 'none' : '';
+  amtInput.min            = isCash ? '1' : '0';
 }
 
 // ---- Department → Designation + Task ----
@@ -368,10 +441,14 @@ function validateStep(step) {
   if (step === 2) {
     if (!getVal('incident-date'))   { showError('incident-date-display', 'Please enter the date (DD/MM/YYYY)'); valid = false; }
     if (!getVal('task-type'))       { showError('task-type', 'Please select the task / purpose'); valid = false; }
-    if (!getVal('bribe-amount') || parseFloat(getVal('bribe-amount')) <= 0) {
-      showError('bribe-amount', 'Please enter the bribe amount'); valid = false;
+    const paymentCat = getVal('payment-category');
+    if (!paymentCat) { showError('payment-category', 'Please select mode of payment'); valid = false; }
+    if (paymentCat && !getVal('payment-submode')) { showError('payment-submode', 'Please specify the payment type'); valid = false; }
+    if (paymentCat === 'Money / Cash') {
+      if (!getVal('payment-amount') || parseFloat(getVal('payment-amount')) <= 0) {
+        showError('payment-amount', 'Please enter the amount'); valid = false;
+      }
     }
-    if (!getVal('payment-mode'))    { showError('payment-mode', 'Please select payment mode'); valid = false; }
   }
 
   return valid;
@@ -497,7 +574,7 @@ async function submitReport() {
     location: {
       state:      getVal('state-select'),
       district:   getVal('district-select'),
-      taluk:      getVal('taluk-input'),
+      taluk:      getTaluk(),
       department: getVal('dept-select')
     },
     incident: {
@@ -506,8 +583,8 @@ async function submitReport() {
       date:         getVal('incident-date'),
       dateDisplay:  getVal('incident-date-display'),
       task:         getTask(),
-      amount:       parseFloat(getVal('bribe-amount')),
-      paymentMode:  getVal('payment-mode')
+      amount:      parseFloat(getVal('payment-amount')) || 0,
+      paymentMode: getVal('payment-category') + (getVal('payment-submode') ? ' — ' + getVal('payment-submode') : '')
     },
     evidence: {
       transactionDetails: getVal('transaction-details'),
@@ -575,7 +652,7 @@ function resetForm() {
   document.getElementById('task-other-group').style.display  = 'none';
   document.getElementById('district-select').disabled = true;
   document.getElementById('district-select').innerHTML = '<option value="">— Select District —</option>';
-  document.getElementById('taluk-input').value = '';
+  resetTalukField();
   document.getElementById('state-select').value = '';
 
   // Reset date fields

@@ -233,6 +233,322 @@ const INDIA_DISTRICTS = {
   "Puducherry": ["Karaikal","Mahe","Puducherry","Yanam"]
 };
 
+/* ---- Taluks / Tehsils / Blocks / Mandals — keyed by state → district ---- */
+const INDIA_TALUKS = {
+  "Tamil Nadu": {
+    "Ariyalur":        ["Ariyalur","Jayankondam","Sendurai","Udayarpalayam"],
+    "Chengalpattu":    ["Chengalpattu","Cheyyur","Maduranthakam","Pallavaram","Tambaram","Tirukalukundram","Vandalur"],
+    "Chennai":         ["Ambattur","Egmore-Nungambakkam","Mylapore-Triplicane","Perambur-Purasawalkam","Sholinganallur","Tambaram","Tondiarpet"],
+    "Coimbatore":      ["Annur","Coimbatore North","Coimbatore South","Kinathukadavu","Mettupalayam","Pollachi","Sulur","Valparai"],
+    "Cuddalore":       ["Bhuvanagiri","Chidambaram","Cuddalore","Kattumannarkoil","Kurinjipadi","Panruti","Vriddhachalam"],
+    "Dharmapuri":      ["Dharmapuri","Harur","Nallampalli","Pappireddipatti","Pennagaram"],
+    "Dindigul":        ["Attur","Dindigul","Gujiliamparai","Natham","Nilakkottai","Oddanchatram","Palani","Reddiarpalayam","Vadamadurai","Vedasandur"],
+    "Erode":           ["Bhavani","Erode","Gobichettipalayam","Kodumudi","Modakkurichi","Perundurai","Sathyamangalam"],
+    "Kallakurichi":    ["Chinnasalem","Kallakurichi","Sankarapuram","Tirukoilur","Ulundurpet"],
+    "Kancheepuram":    ["Kancheepuram","Kundrathur","Sriperumbudur","Uthiramerur","Walajabad"],
+    "Kanyakumari":     ["Agastheeswaram","Kalkulam","Killiyoor","Thovalai","Vilavancode"],
+    "Karur":           ["Aravakurichi","Kadavur","Karur","Krishnarayapuram","Kulithalai","Manmangalam"],
+    "Krishnagiri":     ["Bargur","Denkanikottai","Hosur","Krishnagiri","Pochampalli","Uthangarai","Veppanahalli"],
+    "Madurai":         ["Kallupatti","Madurai East","Madurai North","Madurai South","Madurai West","Melur","Peraiyur","Tirupparankundram","Usilampatti","Vadipatti"],
+    "Mayiladuthurai":  ["Kuthalam","Mayiladuthurai","Papanasam","Sirkazhi","Thalainayar"],
+    "Nagapattinam":    ["Kilvelur","Kollidam","Nagapattinam","Thirumarugal","Vedaranyam"],
+    "Namakkal":        ["Kolli Hills","Kumarapalayam","Mohanur","Namakkal","Pallipalayam","Paramathi-Velur","Rasipuram","Sendamangalam","Tiruchengode"],
+    "Nilgiris":        ["Coonoor","Gudalur","Kotagiri","Ooty (Udhagamandalam)","Pandalur"],
+    "Perambalur":      ["Alathur","Perambalur","Veppanthattai"],
+    "Pudukkottai":     ["Alangudi","Aranthangi","Avudaiyarkoil","Gandarvakottai","Iluppur","Karambakudi","Kulathur","Manamelkudi","Ponnamaravathi","Pudukkottai","Tirumayam","Viralimalai"],
+    "Ramanathapuram":  ["Kadaladi","Kamuthi","Mudukulathur","Paramakudi","Ramanathapuram","Rameswaram","Tiruvadanai"],
+    "Ranipet":         ["Arakkonam","Arcot","Nemili","Ranipet","Sholinghur","Walajah"],
+    "Salem":           ["Attur","Edappadi","Gangavalli","Mettur","Omalur","Salem","Sankari","Valapady","Yercaud"],
+    "Sivaganga":       ["Devakottai","Ilayangudi","Kalayarkoil","Karaikudi","Manamadurai","Sivaganga"],
+    "Tenkasi":         ["Alangulam","Kadayanallur","Sankarankovil","Shencottai","Tenkasi","Thiruvengadam"],
+    "Thanjavur":       ["Budalur","Kumbakonam","Orathanadu","Papanasam","Pattukkottai","Peravurani","Thanjavur","Thiruvidaimarudur"],
+    "Theni":           ["Andipatti","Bodinayakanur","Periyakulam","Theni-Allinagaram","Uthamapalayam"],
+    "Thoothukudi":     ["Ettayapuram","Kovilpatti","Ottapidaram","Sathankulam","Srivaikundam","Thoothukudi","Tiruchendur"],
+    "Tiruchirappalli": ["Lalgudi","Manachanallur","Marungapuri","Musiri","Srirangam","Thottiyam","Tiruverambur","Tiruchirappalli"],
+    "Tirunelveli":     ["Ambasamudram","Cheranmahadevi","Manur","Nanguneri","Palayamkottai","Radhapuram","Tirunelveli"],
+    "Tirupattur":      ["Ambur","Jolarpet","Natrampalli","Tirupattur","Vaniyambadi"],
+    "Tiruppur":        ["Avanashi","Dharapuram","Gudimangalam","Kangayam","Madathukulam","Palladam","Tiruppur","Uthukuli"],
+    "Tiruvallur":      ["Ambattur","Avadi","Minjur","Ponneri","Poonamallee","Red Hills","Sholavaram","Tiruvallur","Tiruttani","Uthukottai"],
+    "Tiruvannamalai":  ["Arni","Cheyyar","Chetpet","Jawadhu Hills","Kalasapakkam","Kilpennathur","Polur","Tiruvannamalai","Vandavasi","Venbakkam"],
+    "Tiruvarur":       ["Kodavasal","Mannargudi","Nannilam","Needamangalam","Papanasam","Tiruvarur","Valangaiman"],
+    "Vellore":         ["Anaicut","Gudiyatham","Katpadi","Pernambut","Vellore","Virinchipuram"],
+    "Villupuram":      ["Gingee","Kandachipuram","Marakkanam","Mugaiyur","Nallur","Rishivandiyam","Tindivanam","Vikravandi","Villupuram"],
+    "Virudhunagar":    ["Aruppukkottai","Kariapatti","Rajapalayam","Sivakasi","Srivilliputhur","Tiruchuli","Virudhunagar","Watrap"]
+  },
+  "Karnataka": {
+    "Bagalkote":       ["Bagalkote","Bilagi","Hungund","Ilkal","Jamkhandi","Mudhol","Rabkavi Banhatti"],
+    "Ballari":         ["Ballari","Hadagali","Hagaribommanahalli","Hospete","Kudligi","Sandur","Siruguppa"],
+    "Belagavi":        ["Athani","Bailhongal","Belagavi","Chikkodi","Gokak","Hukkeri","Khanapur","Raibag","Ramdurg","Savadatti"],
+    "Bengaluru Rural": ["Devanahalli","Doddaballapur","Hosakote","Nelamangala"],
+    "Bengaluru Urban": ["Anekal","Bangalore East","Bangalore North","Bangalore South","Yeshwanthpura"],
+    "Bidar":           ["Aurad","Basavakalyan","Bhalki","Bidar","Humnabad"],
+    "Chamarajanagara": ["Chamarajanagara","Gundlupet","Kollegal","Yelandur"],
+    "Chikkaballapura": ["Bagepalli","Chikkaballapura","Chintamani","Gauribidanur","Gudibanda","Sidlaghatta"],
+    "Chikkamagaluru":  ["Chikkamagaluru","Kadur","Koppa","Mudigere","N.R. Pura","Sringeri","Tarikere"],
+    "Chitradurga":     ["Challakere","Chitradurga","Hiriyur","Holalkere","Hosadurga","Molakalmuru"],
+    "Dakshina Kannada":["Bantwal","Belthangady","Mangaluru","Moodabidri","Puttur","Sullia"],
+    "Davanagere":      ["Channagiri","Davanagere","Harihar","Harpanahalli","Jagalur","Nyamathi"],
+    "Dharwad":         ["Dharwad","Hubli","Kalghatgi","Kundgol","Navalgund"],
+    "Gadag":           ["Gadag-Betageri","Mundargi","Nargund","Ron","Shirahatti"],
+    "Hassan":          ["Alur","Arakalagudu","Arsikere","Belur","Channarayapatna","Hassan","Holenarasipur","Sakleshpur"],
+    "Haveri":          ["Byadagi","Hanagal","Haveri","Hirekerur","Ranebennur","Savanur","Shiggaon"],
+    "Kalaburagi":      ["Afzalpur","Aland","Chincholi","Chittapur","Jevargi","Kalaburagi","Sedam"],
+    "Kodagu":          ["Madikeri","Somwarpet","Virajpet"],
+    "Kolar":           ["Bangarpet","Kolar","Malur","Mulbagal","Srinivaspur"],
+    "Koppal":          ["Gangavathi","Koppal","Kushtagi","Yelburga"],
+    "Mandya":          ["Kirugavalu","Krishnarajapete","Maddur","Malavalli","Mandya","Nagamangala","Pandavapura","Shrirangapattana"],
+    "Mysuru":          ["Heggadadevankote","Hunsur","K.R. Nagar","Mysuru","Nanjangud","Periyapatna","T. Narasipur"],
+    "Raichur":         ["Devadurga","Lingsugur","Manvi","Raichur","Sindhanur"],
+    "Ramanagara":      ["Channapatna","Kanakapura","Magadi","Ramanagara"],
+    "Shivamogga":      ["Bhadravati","Hosanagara","Sagara","Shikaripura","Shivamogga","Soraba","Thirthahalli"],
+    "Tumakuru":        ["Chiknayakanhalli","Gubbi","Koratagere","Kunigal","Madhugiri","Pavagada","Sira","Tiptur","Tumakuru","Turuvekere"],
+    "Udupi":           ["Karkala","Kundapura","Udupi"],
+    "Uttara Kannada":  ["Ankola","Bhatkal","Dandeli","Haliyal","Honnavar","Joida","Karwar","Kumta","Mundgod","Siddapur","Sirsi","Yellapur"],
+    "Vijayapura":      ["Basavana Bagewadi","Indi","Muddebihal","Sindagi","Vijayapura"],
+    "Vijayanagara":    ["Hagaribommanahalli","Hosapete","Kampli","Kottur","Kudligi"],
+    "Yadgir":          ["Gurumitkal","Hunsagi","Shorapur","Surpur","Yadgir"]
+  },
+  "Kerala": {
+    "Alappuzha":           ["Ambalappuzha","Chengannur","Cherthala","Kuttanad","Mavelikara"],
+    "Ernakulam":           ["Aluva","Kanayannur","Kothamangalam","Kochi","Muvattupuzha","North Paravur"],
+    "Idukki":              ["Devikulam","Idukki","Peermade","Thodupuzha","Udumbanchola"],
+    "Kannur":              ["Iritty","Kannur","Payyannur","Thalassery"],
+    "Kasaragod":           ["Hosdurg","Kasaragod","Manjeshwaram"],
+    "Kollam":              ["Chathanoor","Chadayamangalam","Kottarakkara","Kulathuppuzha","Pathanapuram","Punalur","Sasthamcotta"],
+    "Kottayam":            ["Changanassery","Kanjirappally","Kottayam","Meenachil","Vaikom"],
+    "Kozhikode":           ["Koyilandy","Kozhikode","Mukkam","Thamarassery","Vadakara"],
+    "Malappuram":          ["Ernad","Malappuram","Manjeri","Nilambur","Perinthalmanna","Tirur","Tirurangadi"],
+    "Palakkad":            ["Alathur","Chittur-Tattamangalam","Mannarkad","Ottappalam","Palakkad"],
+    "Pathanamthitta":      ["Adoor","Konni","Kozhencherry","Mallappally","Pathanamthitta","Ranni","Thiruvalla"],
+    "Thiruvananthapuram":  ["Chirayinkeezhu","Kattakada","Nedumangad","Neyyattinkara","Thiruvananthapuram","Varkala"],
+    "Thrissur":            ["Chalakudy","Kodungallur","Mukundapuram","Thrissur"],
+    "Wayanad":             ["Kalpetta","Mananthavady","Sulthan Bathery"]
+  },
+  "Andhra Pradesh": {
+    "Visakhapatnam":               ["Anakapalle","Bheemunipatnam","Narsipatnam","Paderu","Visakhapatnam"],
+    "Guntur":                      ["Bapatla","Chebrolu","Guntur","Mangalagiri","Narasaraopet","Ponnur","Tenali"],
+    "Krishna":                     ["Gudivada","Machilipatnam","Nandigama","Nuzvid","Vijayawada"],
+    "East Godavari":               ["Amalapuram","Kakinada","Peddapuram","Rajahmundry","Ramachandrapuram"],
+    "West Godavari":               ["Bhimavaram","Eluru","Narsapur","Palacole","Tanuku"],
+    "Chittoor":                    ["Chittoor","Madanapalle","Palamaner","Puthalapattu","Tirupati"],
+    "Kurnool":                     ["Adoni","Alur","Atmakur","Kurnool","Nandyal"],
+    "YSR Kadapa":                  ["Badvel","Jammalamadugu","Kadapa","Mydukur","Proddatur","Rajampet"],
+    "Srikakulam":                  ["Amadalavalasa","Narasannapeta","Palakonda","Rajam","Sompeta","Srikakulam","Tekkali"],
+    "Vizianagaram":                ["Bobbili","Cheepurupalli","Gajapathinagaram","Srungavarapukota","Vizianagaram"]
+  },
+  "Telangana": {
+    "Hyderabad":          ["Charminar","Khairatabad","Secunderabad"],
+    "Rangareddy":         ["Chevella","Ibrahimpatnam","Maheshwaram","Rajendranagar","Shamshabad","Vikarabad"],
+    "Medchal-Malkajgiri": ["Alwal","Balanagar","Kompally","Malkajgiri","Medchal","Quthbullapur"],
+    "Warangal":           ["Hanamkonda","Warangal","Wardannapet"],
+    "Karimnagar":         ["Choppadandi","Huzurabad","Jagtial","Karimnagar","Manthani","Peddapalli"],
+    "Nizamabad":          ["Armoor","Banswada","Bodhan","Kamareddy","Nizamabad"],
+    "Khammam":            ["Khammam","Kothagudem","Madhira","Yellandu"],
+    "Nalgonda":           ["Bhongir","Devarakonda","Miryalaguda","Nalgonda","Suryapet"],
+    "Mahbubnagar":        ["Achampet","Alampur","Gadwal","Mahbubnagar","Narayanpet","Wanaparthy"]
+  },
+  "Maharashtra": {
+    "Ahmednagar":    ["Ahmednagar","Akole","Jamkhed","Karjat","Kopargaon","Nevasa","Parner","Pathardi","Rahata","Rahuri","Sangamner","Shevgaon","Shrigonda","Shrirampur"],
+    "Akola":         ["Akola","Akot","Balapur","Barshitakli","Murtizapur","Patur","Telhara"],
+    "Amravati":      ["Achalpur","Amravati","Anjangaon Surji","Chandur Bazar","Chikhaldara","Daryapur","Dhamangaon Railway","Morshi","Teosa","Warud"],
+    "Aurangabad (Chhatrapati Sambhajinagar)": ["Aurangabad","Gangapur","Kannad","Khuldabad","Paithan","Phulambri","Silod","Soyegaon","Vaijapur"],
+    "Beed":          ["Ambejogai","Ashti","Beed","Dharur","Georai","Kaij","Majalgaon","Parali Vaijnath","Patoda","Wadwani"],
+    "Buldhana":      ["Buldhana","Chikhli","Deulgaon Raja","Khamgaon","Lonar","Malkapur","Mehkar","Nandura","Shegaon","Sindkhed Raja"],
+    "Chandrapur":    ["Bhadravati","Brahmapuri","Chandrapur","Chimur","Gondpipri","Mul","Nagbhid","Rajura","Sindewahi","Warora"],
+    "Dhule":         ["Dhule","Sakri","Shirpur","Sindkheda"],
+    "Gadchiroli":    ["Aheri","Armori","Bhamragad","Chamorshi","Dhanora","Etapalli","Gadchiroli","Korchi","Kurkheda","Sironcha"],
+    "Gondia":        ["Amgaon","Arjuni Morgaon","Deori","Gondia","Goregaon","Salekasa","Tirora"],
+    "Hingoli":       ["Aundha Nagnath","Basmath","Hingoli","Kalamnuri","Sengaon"],
+    "Jalgaon":       ["Amalner","Bhusawal","Chalisgaon","Chopda","Dharangaon","Erandol","Jalgaon","Jamner","Muktainagar","Pachora","Parola","Raver","Yawal"],
+    "Jalna":         ["Ambad","Badnapur","Bhokardan","Ghansawangi","Jafrabad","Jalna","Mantha","Partur"],
+    "Kolhapur":      ["Ajra","Bhudargad","Chandgad","Gadhinglaj","Hatkanangale","Kagal","Karvir","Panhala","Radhanagari","Shahuwadi","Shirol"],
+    "Latur":         ["Ahmadpur","Ausa","Chakur","Deoni","Jalkot","Latur","Nilanga","Renapur","Udgir"],
+    "Mumbai City":   ["Colaba","Kurla","Borivali"],
+    "Mumbai Suburban":["Andheri","Borivali","Kurla"],
+    "Nagpur":        ["Hingna","Kamthi","Katol","Nagpur Rural","Nagpur Urban","Narkhed","Parseoni","Ramtek","Saoner","Umred"],
+    "Nanded":        ["Ardhapur","Bhokar","Biloli","Degloor","Dharmabad","Hadgaon","Kandhar","Kinwat","Loha","Mukhed","Nanded","Umri"],
+    "Nandurbar":     ["Akkalkuwa","Nandurbar","Nawapur","Shahada","Taloda"],
+    "Nashik":        ["Baglan","Chandwad","Deola","Dindori","Igatpuri","Kalwan","Malegaon","Nashik","Nifad","Peint","Sinnar","Surgana","Trimbakeshwar","Yeola"],
+    "Osmanabad (Dharashiv)": ["Bhum","Kalamb","Lohara","Osmanabad","Paranda","Tuljapur","Umarga","Washi"],
+    "Palghar":       ["Dahanu","Jawhar","Mokhada","Palghar","Talasari","Vasai","Vikramgad","Wada"],
+    "Parbhani":      ["Gangakhed","Jintur","Manwath","Parbhani","Pathri","Purna","Selu","Sonpeth"],
+    "Pune":          ["Ambegaon","Baramati","Bhor","Daund","Haveli","Indapur","Junnar","Khed","Maval","Mulshi","Pune City","Purandar","Shirur","Velhe"],
+    "Raigad":        ["Alibag","Karjat","Khalapur","Mahad","Mangaon","Mhasla","Murud","Panvel","Pen","Poladpur","Roha","Shrivardhan","Tala","Uran"],
+    "Ratnagiri":     ["Chiplun","Dapoli","Guhagar","Khed","Lanja","Mandangad","Rajapur","Ratnagiri","Sangameshwar"],
+    "Sangli":        ["Atpadi","Jat","Kadegaon","Kavathemahankal","Khanapur","Miraj","Palus","Shirala","Tasgaon","Walwa"],
+    "Satara":        ["Jaoli","Karad","Khandala","Khatav","Koregaon","Mahabaleshwar","Man","Patan","Phaltan","Satara","Wai"],
+    "Sindhudurg":    ["Deogad","Dodamarg","Kankavli","Kudal","Malvan","Sawantwadi","Vaibhavwadi","Vengurla"],
+    "Solapur":       ["Akkalkot","Barshi","Karmala","Madha","Malshiras","Mangalvedha","Mohol","Pandharpur","Sangola","Solapur North","Solapur South"],
+    "Thane":         ["Ambarnath","Bhiwandi","Kalyan","Murbad","Shahapur","Thane","Ulhasnagar"],
+    "Wardha":        ["Arvi","Ashti","Deoli","Hinganghat","Karanja","Samudrapur","Seloo","Wardha"],
+    "Washim":        ["Karanja","Malegaon","Mangrulpir","Manora","Risod","Washim"],
+    "Yavatmal":      ["Arni","Darwha","Digras","Ghatanji","Kalamb","Mahagaon","Maregaon","Ner","Pandharkawada","Pusad","Ralegaon","Umarkhed","Wani","Yavatmal","Zari-Jamani"]
+  },
+  "Gujarat": {
+    "Ahmedabad":     ["Ahmedabad City","Bavla","Daskroi","Detroj-Rampura","Dhandhuka","Dholera","Dholka","Mandal","Sanand","Viramgam"],
+    "Amreli":        ["Amreli","Babra","Bagasra","Dhari","Jafrabad","Khambha","Lathi","Liliya","Rajula","Savarkundla"],
+    "Anand":         ["Anand","Anklav","Borsad","Khambhat","Petlad","Sojitra","Tarapur","Umreth"],
+    "Aravalli":      ["Bayad","Bhiloda","Dhansura","Malpur","Meghraj","Modasa"],
+    "Banaskantha":   ["Amirgadh","Bhabhar","Danta","Dantiwada","Deesa","Dhanera","Kankrej","Lakhani","Palanpur","Suigam","Tharad","Vav"],
+    "Bharuch":       ["Amod","Ankleshwar","Bharuch","Hansot","Jambusar","Jhagadia","Netrang","Vagra","Walia"],
+    "Bhavnagar":     ["Bhavnagar","Gariadhar","Ghogha","Mahuva","Palitana","Sihor","Talaja","Umrala","Vallabhipur"],
+    "Gandhinagar":   ["Dahegam","Gandhinagar","Kalol","Mansa"],
+    "Jamnagar":      ["Dhrol","Jamnagar","Jodia","Kalavad","Lalpur","Okhamandal"],
+    "Junagadh":      ["Bhesan","Junagadh","Keshod","Mangrol","Mendarda","Vanthali","Visavadar"],
+    "Kutch":         ["Abdasa","Anjar","Bhachau","Bhuj","Gandhidham","Lakhpat","Mandvi","Mundra","Nakhatrana","Rapar"],
+    "Patan":         ["Chanasma","Harij","Patan","Radhanpur","Sami","Santalpur","Sidhpur"],
+    "Rajkot":        ["Dhoraji","Gondal","Jasdan","Jetpur","Kotda-Sangani","Lodhika","Paddhari","Rajkot","Upleta","Wankaner"],
+    "Surat":         ["Bardoli","Kamrej","Mangrol","Mandvi","Olpad","Palsana","Surat City","Umarpada"],
+    "Vadodara":      ["Dabhoi","Karjan","Padra","Savli","Shinor","Vadodara","Vaghodia"],
+    "Valsad":        ["Dharampur","Kaprada","Pardi","Umbergaon","Valsad","Vapi"]
+  },
+  "Rajasthan": {
+    "Ajmer":         ["Ajmer","Beawar","Bhinai","Jawaja","Kekri","Kishangarh","Masuda","Nasirabad","Pushkar","Sarwar"],
+    "Alwar":         ["Alwar","Bansur","Behror","Kishangarh Bas","Kotkasim","Laxmangarh","Mundawar","Neemrana","Rajgarh","Ramgarh","Thanagazi","Tijara"],
+    "Bikaner":       ["Bikaner","Chhatargarh","Kolayat","Lunkaransar","Nokha","Poogal"],
+    "Bharatpur":     ["Bayana","Bharatpur","Deeg","Kaman","Kumher","Nadbai","Nagar","Pahari","Rupbas","Weir"],
+    "Jaipur":        ["Amber","Bassi","Chaksu","Dudu","Jamwa Ramgarh","Jaipur","Kotputli","Phagi","Sambhar Lake","Sanganer","Shahpura"],
+    "Jodhpur":       ["Bilara","Bhopalgarh","Jodhpur","Luni","Mandore","Osian","Shergarh","Tinwari"],
+    "Kota":          ["Itawa","Kanwas","Kota","Ladpura","Pipalda","Ramganj Mandi","Sangod"],
+    "Sikar":         ["Danta Ramgarh","Dhod","Fatehpur","Khandela","Lachhmangarh","Neem Ka Thana","Patan","Reengus","Shri Madhopur","Sikar"],
+    "Udaipur":       ["Girwa","Gogunda","Jhadol","Kherwara","Kotra","Lasadiya","Mavli","Rishabhdeo","Salumbar","Sarada","Udaipur","Vallabhnagar"],
+    "Jaisalmer":     ["Fatehgarh","Jaisalmer","Pokaran","Sam"],
+    "Chittorgarh":   ["Begun","Bhadesar","Bari Sadri","Chittorgarh","Dungla","Gangrar","Nimbahera","Pratapgarh","Rawatbhata"]
+  },
+  "Punjab": {
+    "Amritsar":      ["Ajnala","Amritsar","Atari","Baba Bakala","Majitha","Patti"],
+    "Jalandhar":     ["Jalandhar","Jalandhar West","Nakodar","Nawashahr","Phillaur","Shahkot"],
+    "Ludhiana":      ["Jagraon","Khanna","Ludhiana East","Ludhiana West","Raikot","Samrala"],
+    "Patiala":       ["Nabha","Patiala","Rajpura","Sanour"],
+    "Mohali (SAS Nagar)": ["Derabassi","Kharar","Mohali"],
+    "Bathinda":      ["Bathinda","Phul","Rampura Phul","Talwandi Sabo"],
+    "Gurdaspur":     ["Batala","Dhariwal","Fatehgarh Churian","Gurdaspur","Dera Baba Nanak","Kahnuwan"],
+    "Hoshiarpur":    ["Dasuya","Garhshankar","Hoshiarpur","Mukerian","Tanda"]
+  },
+  "Haryana": {
+    "Ambala":        ["Ambala","Barara","Mullana","Naraingarh","Saha","Shahzadpur"],
+    "Faridabad":     ["Ballabhgarh","Faridabad"],
+    "Gurugram":      ["Gurugram","Pataudi","Sohna"],
+    "Hisar":         ["Adampur","Agroha","Barwala","Hansi","Hisar","Narnaund","Uklana"],
+    "Karnal":        ["Assandh","Gharaunda","Indri","Karnal","Nilokheri"],
+    "Panipat":       ["Bapauli","Israna","Madlauda","Panipat","Samalkha"],
+    "Rohtak":        ["Asthal Bohar","Kalanaur","Lakhan Majra","Rohtak"],
+    "Sonipat":       ["Ganaur","Gohana","Kharkhoda","Murthal","Rai","Sonipat"],
+    "Yamunanagar":   ["Bilaspur","Jagadhri","Radaur","Sadhaura","Yamunanagar"]
+  },
+  "Delhi": {
+    "Central Delhi":    ["Daryaganj","Karol Bagh","Paharganj"],
+    "East Delhi":       ["Gandhi Nagar","Preet Vihar","Vivek Vihar"],
+    "New Delhi":        ["Chanakyapuri","Connaught Place","Parliament Street"],
+    "North Delhi":      ["Civil Lines","Kotwali","Model Town","Sadar Bazar"],
+    "North East Delhi": ["Karawal Nagar","Mustafabad","Seemapuri"],
+    "North West Delhi": ["Alipur","Bawana","Narela","Rohini"],
+    "Shahdara":         ["Gandhi Nagar","Seelampur","Shahdara"],
+    "South Delhi":      ["Hauz Khas","Kalkaji","Mehrauli","Saket"],
+    "South East Delhi": ["Lajpat Nagar","Okhla"],
+    "South West Delhi": ["Dwarka","Kapashera","Vasant Vihar"],
+    "West Delhi":       ["Janakpuri","Moti Nagar","Punjabi Bagh","Rajouri Garden"]
+  },
+  "Uttar Pradesh": {
+    "Lucknow":           ["Bakshi Ka Talab","Lucknow","Mal","Mohanlalganj","Sarojini Nagar"],
+    "Agra":              ["Agra","Bah","Etmadpur","Fatehabad","Fatehpur Sikri","Jagner","Kheragarh","Pinahat"],
+    "Varanasi":          ["Arajiline","Chiraigaon","Harahua","Kashi Vidyapeeth","Pindra","Sewapuri","Varanasi"],
+    "Prayagraj":         ["Allahabad","Bara","Chail","Handia","Karchhana","Meja","Phulpur","Shankargarh","Soraon"],
+    "Kanpur Nagar":      ["Bilhaur","Ghatampur","Kalyanpur","Kanpur","Maheshpur"],
+    "Meerut":            ["Hapur","Meerut","Mawana","Sardhana"],
+    "Mathura":           ["Baldeo","Chhata","Govardhan","Mahaban","Mat","Mathura","Mant","Nandgaon","Raya"],
+    "Ghaziabad":         ["Ghaziabad","Loni","Modinagar","Muradnagar","Tronica City"],
+    "Gautam Buddha Nagar":["Dadri","Jewar","Noida"],
+    "Gorakhpur":         ["Bansgaon","Campierganj","Chauri Chaura","Gola","Gorakhpur","Haveli","Khajni","Sahjanwa"],
+    "Allahabad":         ["Allahabad","Chail","Handia","Meja","Phulpur","Shankargarh","Soraon"]
+  },
+  "Madhya Pradesh": {
+    "Bhopal":    ["Berasia","Bhopal","Huzur","Phanda"],
+    "Indore":    ["Depalpur","Indore","Mhow","Sanwer"],
+    "Gwalior":   ["Bhitarwar","Dabra","Gwalior"],
+    "Jabalpur":  ["Jabalpur","Panagar","Patan","Shahpura","Sihora"],
+    "Ujjain":    ["Barnagar","Ghattia","Khachrod","Mahidpur","Nagda","Tarana","Ujjain"],
+    "Sagar":     ["Bina-Etawa","Banda","Deori","Khurai","Rahatgarh","Rehli","Sagar"],
+    "Rewa":      ["Gangev","Huzur","Mauganj","Rewa","Sirmaur","Teonthar"],
+    "Satna":     ["Amarpatan","Birsinghpur","Maihar","Nagod","Rampur Baghelan","Satna","Uchehara"]
+  },
+  "Bihar": {
+    "Patna":       ["Danapur","Daniawan","Fatuha","Khusrupur","Masaurhi","Maner","Patna City","Phulwari","Sampatchak"],
+    "Gaya":        ["Atri","Bodh Gaya","Dobhi","Gaya","Gurua","Khizersarai","Konch","Manpur","Mohanpur","Sherghati","Tekari","Wazirganj"],
+    "Muzaffarpur": ["Bochahan","Gaighat","Kanti","Kurhani","Meenapur","Motipur","Muzaffarpur","Paroo","Sakra","Saraiya"],
+    "Bhagalpur":   ["Bhagalpur","Bihpur","Gopalpur","Jagdishpur","Naugachhia","Pirpainti"],
+    "Darbhanga":   ["Benipur","Biraul","Darbhanga","Ghanshyampur","Jale","Kusheshwasthan","Manigachhi","Singhwara"],
+    "Nalanda":     ["Asthawan","Bihar Sharif","Chandi","Ekangarsarai","Giryak","Hilsa","Harnaut","Islampur","Noorsarai","Rahui","Rajgir","Silao"]
+  },
+  "West Bengal": {
+    "Kolkata":           ["Kolkata"],
+    "North 24 Parganas": ["Barasat","Barrackpore","Basirhat","Bongaon","Habra","Sandeshkhali"],
+    "South 24 Parganas": ["Alipore","Baruipur","Canning","Diamond Harbour","Joynagar","Mathurapur"],
+    "Howrah":            ["Howrah","Uluberia"],
+    "Hooghly":           ["Arambagh","Chandernagore","Chinsurah","Serampore","Tarakeswar"],
+    "Murshidabad":       ["Baharampur","Beldanga","Domkal","Farakka","Jangipur","Kandi","Lalbagh","Murshidabad","Nabagram","Raghunathganj","Sagardighi"],
+    "Nadia":             ["Krishnanagar","Nabadwip","Ranaghat","Shantipur","Tehatta"],
+    "Paschim Bardhaman": ["Asansol","Kulti","Raniganj"],
+    "Purba Bardhaman":   ["Bardhaman","Bhatar","Jamalpur","Kalna","Katwa","Ketugram","Memari","Raina"],
+    "Birbhum":           ["Bolpur","Dubrajpur","Illambazar","Mayureswar","Nalhati","Rampurhat","Sainthia","Siuri"]
+  },
+  "Himachal Pradesh": {
+    "Shimla":    ["Chopal","Jubbal","Kasumpti","Mashobra","Rampur","Rohru","Shimla","Shimla Rural","Theog"],
+    "Kangra":    ["Baijnath","Dehra","Dharamshala","Fatehpur","Hamirpur","Indora","Jawali","Kangra","Nagrota Bagwan","Nurpur","Palampur"],
+    "Mandi":     ["Balh","Chachyot","Dharampur","Gohar","Jogindernagar","Karsog","Mandi","Nihri","Sarkaghat","Sundernagar"],
+    "Kullu":     ["Anni","Banjar","Kullu","Nirmand"],
+    "Solan":     ["Arki","Kandaghat","Kasauli","Nalagarh","Solan"],
+    "Sirmaur":   ["Nahan","Paonta Sahib","Rajgarh","Shillai"]
+  },
+  "Uttarakhand": {
+    "Dehradun":          ["Chakrata","Dehradun","Doiwala","Vikasnagar"],
+    "Haridwar":          ["Bhagwanpur","Haridwar","Laksar","Roorkee"],
+    "Nainital":          ["Haldwani","Kaladhungi","Lalkuan","Nainital","Ramnagar"],
+    "Pauri Garhwal":     ["Bironkhal","Duggadda","Dwarikhal","Khirsu","Lansdowne","Pauri","Rikhnikhal","Thalisain","Yamkeshwar"],
+    "Tehri Garhwal":     ["Bhilangana","Chamba","Deoprayag","Jaunpur","Kirtinagar","Narendranagar","New Tehri","Pratapnagar"],
+    "Udham Singh Nagar": ["Bazpur","Gadarpur","Jaspur","Kashipur","Khatima","Kichha","Rudrapur","Sitarganj"],
+    "Almora":            ["Almora","Bhainsiyachana","Dhauladevi","Dwarahat","Jainti","Lamgara","Salt","Someshwar"],
+    "Chamoli":           ["Chamoli","Dewal","Gairsain","Ghansali","Joshimath","Karnprayag","Narayanbagar","Pokhari","Tharali"]
+  },
+  "Jharkhand": {
+    "Ranchi":   ["Angara","Bundu","Chanho","Kanke","Khunti","Lapung","Mandar","Namkum","Ormanjhi","Ratu","Silli","Sonahatu","Tamar"],
+    "Dhanbad":  ["Baghmara","Baliapur","Dhanbad","Nirsa","Topchanchi","Tundi"],
+    "Bokaro":   ["Bermo","Bokaro","Chas","Chandankiyari","Gomia","Jaridih","Nawadih","Peterbar"],
+    "Giridih":  ["Bengabad","Bagodar","Birni","Deori","Dhanwar","Gandey","Giridih","Gawan","Jamua","Pirtand","Suriya","Tisri"],
+    "East Singhbhum": ["Baharagora","Boram","Dhalbhumgarh","Ghatsila","Jamshedpur","Jugsalai","Potka"]
+  },
+  "Odisha": {
+    "Khordha":  ["Balianta","Balipatna","Bhubaneswar","Bolagarh","Chilika","Jatni","Khordha","Tangi"],
+    "Cuttack":  ["Athagarh","Banki","Barabati-Cuttack","Baramba","Dampara","Kantapara","Mahanga","Narasinghpur","Nischintakoili","Salipur","Tigiria"],
+    "Puri":     ["Brahmagiri","Delang","Gop","Kakatpur","Kanas","Konark","Nimapara","Pipili","Puri","Satyabadi","Sadar"],
+    "Ganjam":   ["Aska","Bhanjanagar","Berhampur","Boudh","Chikiti","Chtrapur","Digapahandi","Hinjili","Khallikote","Kodala","Polasara","Purusottampur","Sanakhemundi","Sorada","Surada"]
+  },
+  "Assam": {
+    "Kamrup Metropolitan": ["Dispur","Guwahati","Hajo","North Guwahati"],
+    "Kamrup":  ["Boko","Chamaria","Chayani","Goroimari","Hajo","Kamalpur","Nagarbera","Palashbari","Rangia","Rani"],
+    "Dibrugarh":["Barbarua","Dibrugarh","Joypur","Khowang","Lahowal","Tingkhong"],
+    "Jorhat":  ["Jorhat","Mariani","Titabar"],
+    "Nagaon":  ["Dhing","Hojai","Lumding","Nagaon","Raha","Samaguri"],
+    "Cachar":  ["Hailakandi","Katigorah","Lakhipur","Silchar","Sonai","Udharbond"]
+  },
+  "Puducherry": {
+    "Puducherry": ["Ariyankuppam","Bahour","Mannadipet","Nettapakkam","Ozhukarai","Villiyanur"],
+    "Karaikal":   ["Karaikal","Karaikal Ammaiyar","Nedungadu","Neravy","Thirunallar"],
+    "Mahe":       ["Mahe"],
+    "Yanam":      ["Yanam"]
+  },
+  "Jammu & Kashmir": {
+    "Jammu":    ["Akhnoor","Bishnah","Jammu","Khour","Marh","Nagrota","RS Pura","Suchetgarh"],
+    "Srinagar": ["Eidgah","Hazratbal","Khanyar","Pantha Chowk","Shankara Charya"],
+    "Baramulla": ["Baramulla","Boniyar","Kreeri","Pattan","Rafiabad","Sopore","Tangmarg","Uri"],
+    "Anantnag": ["Anantnag","Bijbehara","Dooru","Pahalgam","Shangus","Srigufwara"]
+  },
+  "Goa": {
+    "North Goa": ["Bardez","Bicholim","Mapusa","Panaji","Pernem","Ponda","Sattari","Tiswadi"],
+    "South Goa": ["Canacona","Dharbandora","Mormugao","Quepem","Salcete","Sanguem"]
+  }
+};
+
 const DEPARTMENTS = [
   "Revenue Department",
   "Registration & Stamps",
@@ -797,15 +1113,41 @@ const DEPT_TASKS = {
   ]
 };
 
-const PAYMENT_MODES = [
-  "Cash (In Person)",
-  "UPI — GPay / PhonePe / BHIM",
-  "Bank Transfer (NEFT / RTGS / IMPS)",
-  "Cheque / Demand Draft",
-  "Gift or Kind (Non-monetary)",
-  "Intermediary / Agent",
-  "Other"
-];
+const PAYMENT_CATEGORIES = ["Money / Cash", "Favor", "Gift"];
+
+const PAYMENT_SUBCHOICES = {
+  "Money / Cash": [
+    "Cash (In Person)",
+    "UPI — GPay / PhonePe / BHIM",
+    "Bank Transfer (NEFT / RTGS / IMPS)",
+    "Cheque / Demand Draft",
+    "Intermediary / Agent",
+    "Other"
+  ],
+  "Favor": [
+    "Job / Transfer / Posting",
+    "Contract / Tender Award",
+    "Admission / Seat in Institution",
+    "Permit / Licence / Clearance",
+    "Promotion / Performance Favour",
+    "Vacations / Trip",
+    "Movie",
+    "Sports",
+    "Concert",
+    "Charity / Donation",
+    "Sexual Arrangements and the Like",
+    "Other Favour"
+  ],
+  "Gift": [
+    "Food / Meals",
+    "Liquor",
+    "Crackers",
+    "Gold",
+    "Luxury Goods",
+    "Real Estate",
+    "Other Gift"
+  ]
+};
 
 const EXPERIENCE_OPTIONS = [
   { value: "discreet",    label: "Formal & Discreet",   desc: "Hinted at a 'fee' professionally",         icon: "🤝" },
