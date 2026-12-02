@@ -72,6 +72,7 @@ function onDistrictChange() {
   resetTalukField();
   if (!district) return;
 
+  talukSel.options[0].textContent = '— Select Taluk (optional) —';
   const taluks = (INDIA_TALUKS[state] || {})[district] || [];
   taluks.forEach(t => {
     const o = document.createElement('option');
