@@ -68,21 +68,29 @@ function onStateChange() {
 function onDistrictChange() {
   const state    = document.getElementById('state-select').value;
   const district = document.getElementById('district-select').value;
-  const talukSel = document.getElementById('taluk-select');
+  const talukSel  = document.getElementById('taluk-select');
+  const freeInput = document.getElementById('taluk-other');
   resetTalukField();
   if (!district) return;
 
-  talukSel.options[0].textContent = '— Select Taluk (optional) —';
   const taluks = (INDIA_TALUKS[state] || {})[district] || [];
-  taluks.forEach(t => {
-    const o = document.createElement('option');
-    o.value = t; o.textContent = t;
-    talukSel.appendChild(o);
-  });
-  const other = document.createElement('option');
-  other.value = '__other__'; other.textContent = 'Other (specify)';
-  talukSel.appendChild(other);
-  talukSel.disabled = false;
+  if (taluks.length > 0) {
+    talukSel.options[0].textContent = '— Select Taluk (optional) —';
+    taluks.forEach(t => {
+      const o = document.createElement('option');
+      o.value = t; o.textContent = t;
+      talukSel.appendChild(o);
+    });
+    const other = document.createElement('option');
+    other.value = '__other__'; other.textContent = 'Other (specify)';
+    talukSel.appendChild(other);
+    talukSel.disabled = false;
+  } else {
+    // No taluk data for this district — show free-text input directly
+    talukSel.style.display = 'none';
+    freeInput.style.display = '';
+    freeInput.placeholder = 'Enter taluk / tehsil / block / mandal (optional)';
+  }
 }
 
 function onTalukSelectChange() {
@@ -100,13 +108,16 @@ function resetTalukField() {
   const talukSel  = document.getElementById('taluk-select');
   const otherInput = document.getElementById('taluk-other');
   talukSel.innerHTML = '<option value="">— Select District first —</option>';
+  talukSel.style.display = '';
   talukSel.disabled = true;
   otherInput.style.display = 'none';
   otherInput.value = '';
 }
 
 function getTaluk() {
-  const sel = document.getElementById('taluk-select').value;
+  const talukSel = document.getElementById('taluk-select');
+  if (talukSel.style.display === 'none') return getVal('taluk-other');
+  const sel = talukSel.value;
   return sel === '__other__' ? getVal('taluk-other') : sel;
 }
 
