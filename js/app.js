@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFileUpload();
   initDateInputs();
   initFeedbackCheckboxes();
+  initReportOfficials();
   animateCounters();
 
   document.getElementById('state-select').addEventListener('change', onStateChange);
@@ -306,6 +307,14 @@ function initDateInputs() {
 }
 
 // ---- Feedback Checkboxes (max 3) ----
+
+function initReportOfficials() {
+  const toggle = document.getElementById('report-officials-toggle');
+  const panel  = document.getElementById('report-officials-panel');
+  toggle.addEventListener('change', () => {
+    panel.style.display = toggle.checked ? '' : 'none';
+  });
+}
 
 function initFeedbackCheckboxes() {
   const boxes = document.querySelectorAll('.fb-check');
@@ -605,7 +614,8 @@ async function submitReport() {
       transactionDetails: getVal('transaction-details'),
       experience:         selectedExperience,
       comments:           getVal('additional-comments'),
-      fileCount:          uploadedFiles.length
+      fileCount:          uploadedFiles.length,
+      reportTo:           [...document.querySelectorAll('.official-check:checked')].map(c => c.value)
     },
     feedback:  getFeedbackValues(),
     anonymous: true
@@ -650,6 +660,11 @@ function resetForm() {
   renderPreviews();
   document.querySelectorAll('.exp-card').forEach(c => c.classList.remove('selected'));
   clearErrors();
+
+  // Reset report-to-officials
+  document.getElementById('report-officials-toggle').checked = false;
+  document.getElementById('report-officials-panel').style.display = 'none';
+  document.querySelectorAll('.official-check').forEach(c => c.checked = false);
 
   // Reset feedback checkboxes
   document.querySelectorAll('.fb-check').forEach(cb => {

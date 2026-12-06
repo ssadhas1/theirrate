@@ -1051,6 +1051,99 @@ body::before {
 }
 
 /* ======================================== ANON ASSURANCE */
+/* ---- Report to Officials ---- */
+.report-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+  transition: var(--transition);
+  margin-top: 10px;
+}
+.report-toggle:hover {
+  border-color: var(--border-red);
+  background: var(--red-muted);
+}
+.report-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.report-toggle-text {
+  font-size: 13.5px;
+  color: var(--text-1);
+  line-height: 1.4;
+}
+#report-officials-panel { margin-top: 14px; }
+.officials-note {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.officials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.official-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-1);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.official-row:hover {
+  border-color: var(--border-red);
+  background: var(--red-muted);
+}
+.official-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.official-info { flex: 1; }
+.official-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 4px;
+}
+.official-email {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+}
+.email-badge {
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--red-bright);
+  background: var(--red-muted);
+  border: 1px solid var(--border-red);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
 .anon-assurance {
   display: flex;
   align-items: flex-start;
