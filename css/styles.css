@@ -981,6 +981,20 @@ body::before {
 }
 .date-wrap .form-input.error { border-color: var(--red); }
 
+.date-time-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.date-time-row .date-wrap { flex: 1; }
+.time-input {
+  width: 118px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
 /* ======================================== FEEDBACK STEP */
 .feedback-options {
   display: grid;

@@ -193,20 +193,42 @@
                     placeholder="Enter the exact designation or post">
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="incident-date-display">Date of Incident <span class="req">*</span></label>
-                  <div class="date-wrap">
-                    <input type="text" class="form-input" id="incident-date-display"
-                      placeholder="DD / MM / YYYY" maxlength="10" autocomplete="off">
-                    <label class="date-icon-btn" for="incident-date-native" title="Open calendar">
-                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/>
-                        <path d="M5 1v3M11 1v3M1.5 7h13"/>
-                      </svg>
-                    </label>
-                    <input type="date" id="incident-date-native"
-                      style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:0;right:0;">
+                  <label class="form-label">When was the bribe asked? <span class="req">*</span></label>
+                  <div class="date-time-row">
+                    <div class="date-wrap">
+                      <input type="text" class="form-input" id="bribe-asked-date-display"
+                        placeholder="DD / MM / YYYY" maxlength="10" autocomplete="off">
+                      <label class="date-icon-btn" for="bribe-asked-date-native" title="Open calendar">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/>
+                          <path d="M5 1v3M11 1v3M1.5 7h13"/>
+                        </svg>
+                      </label>
+                      <input type="date" id="bribe-asked-date-native"
+                        style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:0;right:0;">
+                    </div>
+                    <input type="time" class="form-input time-input" id="bribe-asked-time">
                   </div>
-                  <input type="hidden" id="incident-date">
+                  <input type="hidden" id="bribe-asked-date">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">When was it given / paid? <span class="opt">(optional)</span></label>
+                  <div class="date-time-row">
+                    <div class="date-wrap">
+                      <input type="text" class="form-input" id="bribe-given-date-display"
+                        placeholder="DD / MM / YYYY" maxlength="10" autocomplete="off">
+                      <label class="date-icon-btn" for="bribe-given-date-native" title="Open calendar">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/>
+                          <path d="M5 1v3M11 1v3M1.5 7h13"/>
+                        </svg>
+                      </label>
+                      <input type="date" id="bribe-given-date-native"
+                        style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:0;right:0;">
+                    </div>
+                    <input type="time" class="form-input time-input" id="bribe-given-time">
+                  </div>
+                  <input type="hidden" id="bribe-given-date">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="task-type">Purpose / Task <span class="req">*</span></label>

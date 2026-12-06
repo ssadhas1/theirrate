@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('payment-category').addEventListener('change', onPaymentCategoryChange);
   renderExperienceOptions();
   initFileUpload();
-  initDateInput();
+  initDateInputs();
   initFeedbackCheckboxes();
   animateCounters();
 
@@ -246,16 +246,14 @@ function onTaskTypeChange() {
 
 // ---- Date Input (DD/MM/YYYY masking + calendar picker) ----
 
-function initDateInput() {
-  const display = document.getElementById('incident-date-display');
-  const native  = document.getElementById('incident-date-native');
-  const hidden  = document.getElementById('incident-date');
+function initOneDateInput(prefix) {
+  const display = document.getElementById(prefix + '-date-display');
+  const native  = document.getElementById(prefix + '-date-native');
+  const hidden  = document.getElementById(prefix + '-date');
 
-  // Set today as max (can't report future bribes)
   const today = new Date().toISOString().split('T')[0];
   native.max = today;
 
-  // Auto-mask as DD/MM/YYYY when typing
   display.addEventListener('input', function () {
     let raw = this.value.replace(/\D/g, '').slice(0, 8);
     let formatted = raw;
@@ -263,7 +261,6 @@ function initDateInput() {
     if (raw.length > 4) formatted = raw.slice(0, 2) + ' / ' + raw.slice(2, 4) + ' / ' + raw.slice(4);
     this.value = formatted;
 
-    // Sync to hidden ISO field
     if (raw.length === 8) {
       const dd = raw.slice(0, 2), mm = raw.slice(2, 4), yyyy = raw.slice(4);
       const iso = `${yyyy}-${mm}-${dd}`;
@@ -280,7 +277,6 @@ function initDateInput() {
     }
   });
 
-  // Backspace handling — remove separators gracefully
   display.addEventListener('keydown', function (e) {
     if (e.key === 'Backspace') {
       const val = this.value;
@@ -291,7 +287,6 @@ function initDateInput() {
     }
   });
 
-  // Native date picker → update display
   native.addEventListener('change', function () {
     if (!this.value) return;
     const [yyyy, mm, dd] = this.value.split('-');
@@ -300,10 +295,14 @@ function initDateInput() {
     display.classList.remove('error');
   });
 
-  // Calendar icon label click → open native picker
-  document.querySelector('.date-icon-btn').addEventListener('click', () => {
+  display.closest('.date-wrap').querySelector('.date-icon-btn').addEventListener('click', () => {
     try { native.showPicker(); } catch (_) { native.click(); }
   });
+}
+
+function initDateInputs() {
+  initOneDateInput('bribe-asked');
+  initOneDateInput('bribe-given');
 }
 
 // ---- Feedback Checkboxes (max 3) ----
@@ -451,7 +450,7 @@ function validateStep(step) {
   }
 
   if (step === 2) {
-    if (!getVal('incident-date'))   { showError('incident-date-display', 'Please enter the date (DD/MM/YYYY)'); valid = false; }
+    if (!getVal('bribe-asked-date')) { showError('bribe-asked-date-display', 'Please enter the date the bribe was asked (DD/MM/YYYY)'); valid = false; }
     if (!getVal('task-type'))       { showError('task-type', 'Please select the task / purpose'); valid = false; }
     const paymentCat = getVal('payment-category');
     if (!paymentCat) { showError('payment-category', 'Please select mode of payment'); valid = false; }
@@ -592,8 +591,12 @@ async function submitReport() {
     incident: {
       officialName: getVal('official-name'),
       designation:  getDesignation(),
-      date:         getVal('incident-date'),
-      dateDisplay:  getVal('incident-date-display'),
+      dateAsked:        getVal('bribe-asked-date'),
+      dateAskedDisplay: getVal('bribe-asked-date-display'),
+      timeAsked:        getVal('bribe-asked-time'),
+      dateGiven:        getVal('bribe-given-date'),
+      dateGivenDisplay: getVal('bribe-given-date-display'),
+      timeGiven:        getVal('bribe-given-time'),
       task:         getTask(),
       amount:      parseFloat(getVal('payment-amount')) || 0,
       paymentMode: getVal('payment-category') + (getVal('payment-submode') ? ' — ' + getVal('payment-submode') : '')
@@ -668,9 +671,14 @@ function resetForm() {
   document.getElementById('state-select').value = '';
 
   // Reset date fields
-  document.getElementById('incident-date-display').value = '';
-  document.getElementById('incident-date').value         = '';
-  document.getElementById('incident-date-native').value  = '';
+  document.getElementById('bribe-asked-date-display').value = '';
+  document.getElementById('bribe-asked-date').value         = '';
+  document.getElementById('bribe-asked-date-native').value  = '';
+  document.getElementById('bribe-asked-time').value         = '';
+  document.getElementById('bribe-given-date-display').value = '';
+  document.getElementById('bribe-given-date').value         = '';
+  document.getElementById('bribe-given-date-native').value  = '';
+  document.getElementById('bribe-given-time').value         = '';
 
   document.getElementById('success-screen').classList.remove('active');
   document.getElementById('form-wrapper').style.display = '';
